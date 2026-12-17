@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Сбор и аналитика вакансий из нескольких источников">
+  <title>Вакансии — рынок данных</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Вакансии ETL, главная">
+      <span class="brand-mark">v</span><span>vacancy<span class="brand-light">flow</span></span>
+    </a>
+    <nav><a class="nav-active" href="#overview">Обзор</a><a href="#vacancies">Вакансии</a><a href="#runs">Запуски ETL</a></nav>
+    <div class="topbar-right"><span class="live-dot"></span><span>Панель данных</span><button class="icon-button" id="refresh-button" title="Обновить данные" aria-label="Обновить данные">↻</button></div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span>АНАЛИТИКА РЫНКА ТРУДА</div>
+        <h1>Вакансии,<br><em>собранные в одном месте.</em></h1>
+        <p>Поток вакансий из разных источников — в едином формате, с фильтрами и короткой аналитикой по навыкам и зарплатам.</p>
+        <div class="hero-actions"><button class="button button-primary" id="etl-button"><span>↻</span> Запустить сбор вакансий</button><button class="button button-quiet" id="demo-button">Загрузить демо-данные <span>→</span></button></div>
+        <div class="source-line"><span>ИСТОЧНИКИ</span><span class="source-pill"><b class="hh-icon">hh</b> hh.ru</span><span class="source-pill"><b class="remote-icon">r</b> RemoteOK</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-glow"></div>
+        <div class="chart-card">
+          <div class="chart-head"><span>Новые вакансии</span><span class="chart-period">за 7 дней</span></div>
+          <div class="chart-number"><span id="chart-week-count">—</span> <small>вакансий</small></div>
+          <div class="chart-label">по дате публикации</div>
+          <svg class="sparkline" viewBox="0 0 360 112" preserveAspectRatio="none" role="img" aria-label="График количества вакансий">
+            <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b5f36d" stop-opacity=".35"/><stop offset="1" stop-color="#b5f36d" stop-opacity="0"/></linearGradient></defs>
+            <path id="chart-area" d="" fill="url(#fill)"/>
+            <path id="chart-line" d="" fill="none" stroke="#b5f36d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="chart-days" id="chart-days"></div>
+          <div class="chart-badge"><span>✦</span> поток обновляется</div>
+        </div>
+        <div class="floating-tag tag-top">Python <span>+18%</span></div>
+        <div class="floating-tag tag-bottom"><span class="mini-avatar">₽</span> Зарплата в данных <b>↑</b></div>
+        <div class="hero-spark"></div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Ключевые показатели">
+      <article class="stat-card stat-dark"><div class="stat-top"><span>ВАКАНСИЙ В БАЗЕ</span><span class="stat-glyph">↗</span></div><div class="stat-value" id="stat-vacancies">—</div><div class="stat-foot"><span class="stat-marker lime"></span>Все источники</div></article>
+      <article class="stat-card"><div class="stat-top"><span>УДАЛЁННАЯ РАБОТА</span><span class="stat-glyph muted">⌂</span></div><div class="stat-value" id="stat-remote">—</div><div class="stat-foot"><span class="stat-marker blue"></span><span id="remote-share">—</span> от выборки</div></article>
+      <article class="stat-card"><div class="stat-top"><span>СРЕДНЯЯ ЗАРПЛАТА</span><span class="stat-glyph muted">₽</span></div><div class="stat-value" id="stat-salary">—</div><div class="stat-foot">По указанной зарплате в RUB</div></article>
+      <article class="stat-card"><div class="stat-top"><span>ПОПУЛЯРНЫЙ НАВЫК</span><span class="stat-glyph muted">✳</span></div><div class="stat-value stat-text" id="stat-skill">—</div><div class="stat-foot"><span class="stat-marker coral"></span><span id="skill-count">Загрузите вакансии для анализа</span></div></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel skills-panel">
+        <div class="section-heading"><div><div class="eyebrow small">СПРОС НА РЫНКЕ</div><h2>Навыки в вакансиях</h2></div><span class="panel-icon">⌁</span></div>
+        <div id="skills-list" class="skills-list"><div class="empty-state">Загрузите демо-данные или запустите ETL, чтобы увидеть статистику.</div></div>
+      </div>
+      <div class="panel sources-panel">
+        <div class="section-heading"><div><div class="eyebrow small">КАК СОБИРАЮТСЯ ДАННЫЕ</div><h2>Источники</h2></div><span class="panel-icon">◉</span></div>
+        <div id="sources-list" class="sources-list"></div>
+        <div class="data-note"><span>i</span><div><b>Данные хранятся у вас</b><br>Оригинал вакансии всегда доступен по ссылке на площадку.</div></div>
+      </div>
+    </section>
+
+    <section class="panel vacancies-panel" id="vacancies">
+      <div class="section-heading vacancies-heading"><div><div class="eyebrow small">ЕДИНЫЙ СПИСОК</div><h2>Свежие вакансии</h2></div><a class="text-link" href="/api/export.csv">Скачать CSV <span>↗</span></a></div>
+      <form class="filters" id="filter-form">
+        <label class="search-box"><span>⌕</span><input id="filter-q" type="search" placeholder="Роль, компания или технология"></label>
+        <input id="filter-location" class="filter-input" type="search" placeholder="Регион">
+        <input id="filter-skill" class="filter-input" type="search" placeholder="Навык">
+        <select id="filter-source" class="filter-select"><option value="">Все источники</option><option value="hh.ru">hh.ru</option><option value="remoteok">RemoteOK</option><option value="demo">Демо</option></select>
+        <button class="button filter-button" type="submit">Применить</button>
+      </form>
+      <div class="list-meta"><span id="jobs-count">Загрузка…</span><span>Ссылка на первоисточник открывается в новой вкладке</span></div>
+      <div class="table-wrap"><table><thead><tr><th>ПОЗИЦИЯ / КОМПАНИЯ</th><th>ЛОКАЦИЯ</th><th>НАВЫКИ</th><th>ЗАРПЛАТА</th><th>ИСТОЧНИК</th><th></th></tr></thead><tbody id="jobs-body"><tr><td colspan="6" class="empty-state">Загрузка списка вакансий…</td></tr></tbody></table></div>
+      <div class="pagination"><button id="prev-page" class="page-button" disabled>← Назад</button><span id="page-label">Страница 1</span><button id="next-page" class="page-button">Вперёд →</button></div>
+    </section>
+
+    <section class="panel runs-panel" id="runs">
+      <div class="section-heading"><div><div class="eyebrow small">ИСТОРИЯ ОБРАБОТКИ</div><h2>Последние запуски</h2></div><span class="panel-icon">◷</span></div>
+      <div id="runs-list" class="runs-list"><div class="empty-state">Здесь появятся результаты запуска ETL.</div></div>
+    </section>
+
+    <footer><span><b>vacancyflow</b> · учебный проект ETL вакансий</span><span>Демо-версия 0.5 · REST API <a href="/docs">OpenAPI ↗</a></span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

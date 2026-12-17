@@ -1,0 +1,13 @@
+[
+  {
+    "source": "remoteok",
+    "external_id": "9002",
+    "title": "",
+    "company": "Компания",
+    "url": "javascript:alert(1)",
+    "fingerprint": "bad001",
+    "tags": ["Python", ""],
+    "salary_from": -50,
+    "salary_to": 100
+  }
+]

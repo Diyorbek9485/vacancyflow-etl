@@ -1,0 +1,13 @@
+[
+  {
+    "source": "hh.ru",
+    "external_id": "9001",
+    "title": "Инженер данных",
+    "company": "Пример",
+    "url": "https://hh.ru/vacancy/9001",
+    "fingerprint": "abc123",
+    "tags": ["Python", "SQL"],
+    "salary_from": 150000,
+    "salary_to": 230000
+  }
+]
